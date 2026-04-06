@@ -10,23 +10,16 @@ import SwiftData
 
 @main
 struct PennyApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
+    
+    @StateObject var viewModel : TransactionViewModel = TransactionViewModel()
 
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashView()
+                .environmentObject(viewModel)
+                .preferredColorScheme(viewModel.colorScheme)
         }
-        .modelContainer(sharedModelContainer)
+        .modelContainer(for: [Transaction.self])
     }
 }
